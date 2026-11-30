@@ -32,6 +32,7 @@ namespace AMWin_RichPresence {
             InitializeComponent();
             InitializeLanguageSelector();
             InitializeDiscordClientSelector();
+            InitializeHomulilyHoldSelector();
 
             string imagePath = IsDarkMode()
                 ? "/Resources/GitHub_Invertocat_White.png"
@@ -199,6 +200,23 @@ namespace AMWin_RichPresence {
         private void Link_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e) {
             Process.Start(new ProcessStartInfo { FileName = e.Uri.AbsoluteUri, UseShellExecute = true });
             e.Handled = true;
+        }
+
+        private void InitializeHomulilyHoldSelector() {
+            var seconds = Properties.Settings.Default.HomulilyHoldSeconds.ToString();
+            foreach (ComboBoxItem item in ComboBox_HomulilyHold.Items) {
+                if ((string)item.Tag == seconds) ComboBox_HomulilyHold.SelectedItem = item;
+            }
+            if (ComboBox_HomulilyHold.SelectedItem == null) ComboBox_HomulilyHold.SelectedIndex = 0;
+        }
+
+        private void ComboBox_HomulilyHold_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            if (ComboBox_HomulilyHold.SelectedItem is not ComboBoxItem item || !int.TryParse((string)item.Tag, out var seconds)) return;
+            HomulilyHoldWarning.Visibility = seconds < 600 ? Visibility.Visible : Visibility.Collapsed;
+            if (Properties.Settings.Default.HomulilyHoldSeconds != seconds) {
+                Properties.Settings.Default.HomulilyHoldSeconds = seconds;
+                Properties.Settings.Default.Save();
+            }
         }
 
         private void HomulilyPlayers_Click(object sender, RoutedEventArgs e) {

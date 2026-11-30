@@ -253,6 +253,18 @@ namespace AMWin_RichPresence.Properties {
 
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("600")]
+        public int HomulilyHoldSeconds {
+            get {
+                return ((int)(this["HomulilyHoldSeconds"]));
+            }
+            set {
+                this["HomulilyHoldSeconds"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool HomulilyOtherPlayers {
             get {

@@ -65,7 +65,7 @@ In Discord, `.desktop` (or `/lastfm desktop` on the public Homulily) shows the d
 
 Spotify (when connected to Last.fm), MusicBee and foobar2000 can all scrobble by themselves, and this app cannot see whether yours does. So Homulily checks:
 
-1. A play from anything but Apple Music is held for ten minutes.
+1. A play from anything but Apple Music is held for ten minutes. You can shorten this in the app's settings, down to no wait, at the risk of a song counting twice when the player also scrobbles by itself.
 2. Homulily then looks at your recent Last.fm scrobbles. If the same song is already there, the player sent it, so Homulily drops its copy. If not, Homulily sends it.
 3. After a few matches in a row, Homulily marks that player as scrobbling by itself and only shows what you play there. It still checks now and then, so if you later disconnect Spotify from Last.fm, your plays are sent again.
 

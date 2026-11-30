@@ -22,7 +22,7 @@
 
 The scrobble timing rules are AMWin-RP's: half the song or the maximum wait, whichever comes first. Plays the bot could not be reached for wait in `homulily_queue.json` and are retried every minute.
 
-On the bot, Apple Music scrobbles go into the member's scrobble history at once and are queued for Last.fm. Scrobbles from other sources are held ten minutes, then checked against the member's recent Last.fm scrobbles, so a player that scrobbles by itself is never counted twice. The bot sends to Last.fm with the session key the member gave it, and simply waits while Last.fm is down.
+On the bot, Apple Music scrobbles go into the member's scrobble history at once and are queued for Last.fm. Scrobbles from other sources are held ten minutes (or the `hold` seconds the app sends, 0 to 1800; a check made sooner than five minutes never clears a source's self-scrobbling mark), then checked against the member's recent Last.fm scrobbles, so a player that scrobbles by itself is never counted twice. The bot sends to Last.fm with the session key the member gave it, and simply waits while Last.fm is down.
 
 **Signing in** opens `/desktop/login` in the browser while the app listens on a random `127.0.0.1` port. The bot logs in with Discord, asks Last.fm to allow scrobbling if it has no login for that member yet, and redirects back to the app's port with a token, which is kept in Windows Credential Manager.
 

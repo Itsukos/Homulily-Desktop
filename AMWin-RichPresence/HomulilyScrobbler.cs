@@ -309,7 +309,8 @@ namespace AMWin_RichPresence {
                 queue = queue.Where(q => q.timestamp > cutoff).ToList();
                 while (queue.Count > 0) {
                     var batch = queue.Take(50).ToList();
-                    var ok = await Post("/api/desktop/scrobble", new { scrobbles = batch });
+                    // hold: how long the bot waits before sending plays from players other than Apple Music
+                    var ok = await Post("/api/desktop/scrobble", new { scrobbles = batch, hold = Properties.Settings.Default.HomulilyHoldSeconds });
                     if (!ok) break;
                     logger?.Log($"[Homulily] Sent {batch.Count} scrobble(s)");
                     queue.RemoveRange(0, batch.Count);
