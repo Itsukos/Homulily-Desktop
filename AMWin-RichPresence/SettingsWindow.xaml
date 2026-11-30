@@ -330,7 +330,7 @@
                                         <TextBlock x:Name="HomulilyHoldWarning" Margin="0 8 0 0" FontSize="12" FontWeight="SemiBold" Foreground="#E08A00" TextWrapping="Wrap" Visibility="Collapsed"
                                             Text="Warning: a shorter wait can scrobble a song twice. If a player also sends to Last.fm by itself (Spotify connected to Last.fm, MusicBee's own scrobbler), Homulily may look before that scrobble has arrived and send a second one. Choose a short wait only if Homulily is the only thing scrobbling these players."/>
                                         <TextBlock Margin="0 8 0 0" FontSize="12" TextWrapping="Wrap"
-                                            Text="If one of these already scrobbles to Last.fm by itself (Spotify connected to Last.fm, MusicBee's own scrobbler), nothing counts twice: Homulily checks Last.fm before sending a play from these, and once it sees a player scrobbling by itself it only shows what you play there."/>
+                                            Text="If one of these already scrobbles to Last.fm by itself (Spotify connected to Last.fm, MusicBee's own scrobbler), the 10 minute wait stops it counting twice: Homulily checks Last.fm before sending a play from these, and once it sees a player scrobbling by itself it only shows what you play there."/>
                                         <ui:CardExpander Margin="0 15 0 0" Header="Advanced: server and token">
                                             <StackPanel>
                                                 <TextBlock Margin="0 0 0 8" FontSize="12" TextWrapping="Wrap"
