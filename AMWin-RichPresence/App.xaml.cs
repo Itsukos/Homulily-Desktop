@@ -30,7 +30,8 @@ namespace AMWin_RichPresence {
         private AppleMusicDiscordClient otherDiscordClient;  // presence for MusicBee, foobar2000 and others, under Homulily's app
         private volatile bool appleMusicActive;
         private readonly System.Collections.Concurrent.ConcurrentDictionary<string, (string? cover, string? songUrl)> otherPlayerArt = new();
-        private static readonly string[] PresenceOrder = ["musicbee", "foobar", "browser", "other"];  // Spotify shows its own presence
+        // Spotify only when asked for: it can already show its own status, and both at once is two statuses
+        private static readonly string[] PresenceOrder = ["spotify", "musicbee", "foobar", "browser", "other"];
         private System.Timers.Timer? updateTimer;
 
         /// <summary>A newer release found by the last check, shown as a bar in Settings; null when up to date.</summary>
@@ -317,6 +318,7 @@ namespace AMWin_RichPresence {
                 return;
             }
             var pick = PresenceOrder.Where(OtherPlayerEnabled)
+                .Where(s => s != "spotify" || settings.HomulilySpotifyPresence)
                 .Select(s => bySource.TryGetValue(s, out var i) ? i : null)
                 .FirstOrDefault(i => i != null && !i.IsPaused);
             if (pick == null) {

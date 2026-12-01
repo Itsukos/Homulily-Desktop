@@ -28,7 +28,7 @@ On the bot, Apple Music scrobbles go into the member's scrobble history at once 
 
 ## Discord status
 
-Apple Music uses AMWin-RP's own Discord application. Other players use the Homulily bot's application, so they read *Listening to Homulily*. Discord only shows presence images from a web address, so covers come from, in order: the player's own album art (uploaded to the bot, which serves it at `/desktop/art/<sha256>.jpg`), Homulily's Last.fm, Deezer and iTunes lookup, then Apple Music's website. Apple Music takes over the status while it plays; Spotify is left alone, since it shows its own.
+Apple Music uses AMWin-RP's own Discord application. Other players use the Homulily bot's application, so they read *Listening to Homulily*. Discord only shows presence images from a web address, so covers come from, in order: the player's own album art (uploaded to the bot, which serves it at `/desktop/art/<sha256>.jpg`), Homulily's Last.fm, Deezer and iTunes lookup, then Apple Music's website. Apple Music takes over the status while it plays. Spotify only gets a status when its own setting is on (off by default), since Spotify can show its own.
 
 ## Updates
 

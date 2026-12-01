@@ -301,6 +301,11 @@
                                                                         <TextBlock Margin="0 16 0 4" FontWeight="SemiBold" Text="Also follow"/>
                                         <CheckBox x:Name="CheckBox_HomulilySpotify" Content="Spotify" Click="HomulilyPlayers_Click"
                                             IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=HomulilySpotify, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="CheckBox_HomulilySpotifyPresence" Margin="28 0 0 0" Content="Show Spotify songs as a Homulily status on Discord" Click="HomulilyPlayers_Click"
+                                            IsEnabled="{Binding IsChecked, ElementName=CheckBox_HomulilySpotify}"
+                                            IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=HomulilySpotifyPresence, Mode=TwoWay}"/>
+                                        <TextBlock Margin="28 0 0 6" FontSize="12" TextWrapping="Wrap"
+                                            Text="Discord can show Spotify by itself too. For one status only, switch off Display Spotify as your status under Discord's Connections."/>
                                         <CheckBox x:Name="CheckBox_HomulilyMusicBee" Content="MusicBee" Click="HomulilyPlayers_Click"
                                             IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=HomulilyMusicBee, Mode=TwoWay}"/>
                                         <DockPanel Margin="28 0 0 6">

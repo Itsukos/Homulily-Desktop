@@ -217,6 +217,18 @@ namespace AMWin_RichPresence.Properties {
 
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool HomulilySpotifyPresence {
+            get {
+                return ((bool)(this["HomulilySpotifyPresence"]));
+            }
+            set {
+                this["HomulilySpotifyPresence"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool HomulilyMusicBee {
             get {

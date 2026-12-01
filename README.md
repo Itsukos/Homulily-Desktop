@@ -24,7 +24,7 @@
 - **Scrobbles to Last.fm for you.** Sign in with Discord once. Homulily sends your scrobbles to Last.fm with the login you gave it, so no Last.fm password or API key ever goes into this app.
 - **Loses nothing when Last.fm is down.** Homulily keeps your scrobbles in your history and sends them, with their real times, once Last.fm answers again. If Homulily itself cannot be reached, they wait on your PC.
 - **Keeps `.fm` working during outages.** Homulily shows what this app says you are playing, cover included.
-- **Shows your music on Discord.** Song, artist and album cover as your status, for Apple Music, MusicBee, foobar2000 and music in your browser.
+- **Shows your music on Discord.** Song, artist and album cover as your status, for Apple Music, MusicBee, foobar2000, music in your browser and, if you switch it on, Spotify.
 - **Never scrobbles twice.** If a player already scrobbles to Last.fm by itself, Homulily notices and stops sending its plays (see [below](#no-double-scrobbles)).
 - **Updates itself.** One click, or fully automatic (on by default). Every download is checked against GitHub's checksum before it replaces the old version.
 
@@ -53,7 +53,7 @@ In Discord, `.desktop` (or `/lastfm desktop` on the public Homulily) shows the d
 | Player | How it is read | What you get |
 |---|---|---|
 | **Apple Music** (Microsoft Store app) | Directly from the app's window | Everything: song, album, length, cover, Discord status |
-| **Spotify** | Windows' media controls | Song, album, length. Spotify shows its own Discord status |
+| **Spotify** | Windows' media controls | Song, album, length. Discord status if you switch it on (Spotify can also show its own) |
 | **MusicBee** | Its window title, or Windows' media controls after **Set up** | Artist and title at once. Album, length and your own cover after one-click Set up |
 | **foobar2000** | Its window title, or Windows' media controls after **Set up** | Artist, album and title at once. Length and your own cover after one-click Set up |
 | **Browsers** (YouTube Music, Spotify Web, Tidal...) | Windows' media controls | Song, usually album and length. Off by default |
