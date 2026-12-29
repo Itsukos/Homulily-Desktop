@@ -22,6 +22,10 @@ namespace AMWin_RichPresence {
         private readonly Logger? logger;
         private GlobalSystemMediaTransportControlsSessionManager? manager;
         private bool busy;
+        // the last good reading of each player, used when Windows fails to answer for a moment
+        private readonly Dictionary<string, AppleMusicInfo> lastGood = new();
+        private readonly Dictionary<string, int> failures = new();
+        private const int MaxReusedReadings = 3;
 
         public MediaSessionReader(int refreshPeriodInSec, RefreshHandler handler, Logger? logger = null) {
             this.handler = handler;
@@ -50,25 +54,48 @@ namespace AMWin_RichPresence {
             try {
                 manager ??= await GlobalSystemMediaTransportControlsSessionManager.RequestAsync();
                 var found = Sources.ToDictionary(s => s, s => (AppleMusicInfo?)null);
+                var failed = new HashSet<string>();
                 foreach (var session in manager.GetSessions()) {
                     var source = SourceOf(session.SourceAppUserModelId);
                     if (source == null) continue;
-                    var info = await Read(session);
+                    AppleMusicInfo? info;
+                    try {
+                        info = await Read(session);
+                    } catch (Exception ex) {
+                        // one player failing must not stop the others being read
+                        logger?.Log($"[Media sessions] Could not read {source}: {Describe(ex)}");
+                        failed.Add(source);
+                        continue;
+                    }
                     if (info == null) continue;
                     var current = found[source];
                     if (current == null || (current.IsPaused && !info.IsPaused)) found[source] = info;
                     if (source is "musicbee" or "foobar") FullMode.Add(source);
+                }
+                foreach (var source in Sources) {
+                    if (failed.Contains(source) && found[source] == null) {
+                        failures[source] = failures.GetValueOrDefault(source) + 1;
+                        if (failures[source] <= MaxReusedReadings && lastGood.TryGetValue(source, out var last)) found[source] = last;
+                    } else {
+                        failures[source] = 0;
+                        if (found[source] is { } good) lastGood[source] = good;
+                        else lastGood.Remove(source);
+                    }
                 }
                 // MusicBee and foobar2000 without their add-on: read the song from the window title instead (basic mode)
                 found["musicbee"] ??= FromWindowTitle("MusicBee", ParseMusicBeeTitle);
                 found["foobar"] ??= FromWindowTitle("foobar2000", ParseFoobarTitle);
                 handler(found);
             } catch (Exception ex) {
-                logger?.Log($"[Media sessions] Refresh failed: {ex.Message}");
+                logger?.Log($"[Media sessions] Refresh failed: {Describe(ex)}");
+                manager = null;  // ask Windows for a fresh one next time
             } finally {
                 busy = false;
             }
         }
+
+        // Windows' own errors often come with no message, so name the kind and code too.
+        private static string Describe(Exception ex) => $"{ex.GetType().Name} 0x{ex.HResult:X8} {ex.Message}".Trim();
 
         /// <summary>Players seen reporting through Windows' media controls this session (their add-on works).</summary>
         public static readonly HashSet<string> FullMode = new();

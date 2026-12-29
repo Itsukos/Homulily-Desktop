@@ -117,6 +117,12 @@ namespace AMWin_RichPresence {
                 logger = null;
             }
 
+            // the bot moved to its own address: settings saved with the old one follow it
+            if (AMWin_RichPresence.Properties.Settings.Default.HomulilyServer.TrimEnd('/') == Constants.OldHomulilyServer) {
+                AMWin_RichPresence.Properties.Settings.Default.HomulilyServer = Constants.DefaultHomulilyServer;
+                AMWin_RichPresence.Properties.Settings.Default.Save();
+            }
+
             // try to auto detect region
             if (AMWin_RichPresence.Properties.Settings.Default.AppleMusicRegion == "") {
                 var region = RegionInfo.CurrentRegion.Name.ToLower();

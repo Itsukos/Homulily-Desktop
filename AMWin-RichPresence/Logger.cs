@@ -81,8 +81,37 @@ namespace AMWin_RichPresence {
             //Log($"[RPC-WARN] {string.Format(message, args)}");
         }
 
+        // DiscordRichPresence 1.6.1 throws while reading Discord's answer when a status has no small picture (every player
+        // but Apple Music). The status is already set by then, so those three lines are dropped, noted once. (Homulily Desktop)
+        private readonly System.Collections.Generic.List<string> heldErrors = new();
+        private bool knownErrorNoted;
+
         public void Error(string message, params object[] args) {
-            Log($"[RPC-ERROR] {string.Format(message, args)}");
+            var text = args.Length == 0 ? message : string.Format(message, args);
+            if (text.StartsWith("Unhandled Exception while processing event: System.NullReferenceException")) {
+                WriteHeld();
+                heldErrors.Add(text);
+                return;
+            }
+            if (heldErrors.Count > 0) {
+                if (text.Contains("DiscordRPC.Assets.Merge")) {
+                    heldErrors.Clear();
+                    if (!knownErrorNoted) Log("Discord's answer to a status could not be read (a known fault in the Discord library, harmless). Not logged again.");
+                    knownErrorNoted = true;
+                    return;
+                }
+                if (text.StartsWith("Object reference not set")) {
+                    heldErrors.Add(text);
+                    return;
+                }
+                WriteHeld();
+            }
+            Log($"[RPC-ERROR] {text}");
+        }
+
+        private void WriteHeld() {
+            foreach (var held in heldErrors) Log($"[RPC-ERROR] {held}");
+            heldErrors.Clear();
         }
     }
 }

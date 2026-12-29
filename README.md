@@ -67,14 +67,14 @@ Spotify (when connected to Last.fm), MusicBee and foobar2000 can all scrobble by
 
 1. A play from anything but Apple Music is held for ten minutes. You can shorten this in the app's settings, down to no wait, at the risk of a song counting twice when the player also scrobbles by itself.
 2. Homulily then looks at your recent Last.fm scrobbles. If the same song is already there, the player sent it, so Homulily drops its copy. If not, Homulily sends it.
-3. After a few matches in a row, Homulily marks that player as scrobbling by itself and only shows what you play there. It still checks now and then, so if you later disconnect Spotify from Last.fm, your plays are sent again.
+3. After a few matches in a row, Homulily marks that player as scrobbling by itself and always waits the full ten minutes for it. Every play is still checked, so if you later disconnect Spotify from Last.fm, your plays are sent again.
 
 ## Privacy
 
 - **Sent to Homulily:** what you are playing (song, artist, album, length), your scrobbles, and, for your Discord status, the album cover your player has. Covers are re-saved as plain pictures and kept for the 3,000 most recently played.
 - **Stored on your PC:** your Homulily sign-in, in Windows Credential Manager; scrobbles waiting to be sent, in `%LOCALAPPDATA%\Homulily Desktop`; daily logs in the same folder.
 - **Never in this app:** your Last.fm password or any API key.
-- Sign out under Settings, Scrobbling, or with `.desktop off` (`/lastfm desktop action:off`) in Discord. `/forgetme` in Discord erases what Homulily holds about you. Homulily's privacy policy: [homulily-bot-production.up.railway.app/privacy](https://homulily-bot-production.up.railway.app/privacy).
+- Sign out under Settings, Scrobbling, or with `.desktop off` (`/lastfm desktop action:off`) in Discord. `/forgetme` in Discord erases what Homulily holds about you. Homulily's privacy policy: [homulily.com/privacy](https://homulily.com/privacy).
 
 ## Requirements
 
